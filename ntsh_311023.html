@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楊仁傑 | 國立南投高級中學 電子商務科 - 個人學習歷程與作品集</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 自訂 Tailwind 設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        ntsh: {
+                            navy: '#0F2537',      // 學院深藍
+                            blue: '#1E3A5F',      // 商管湛藍
+                            gold: '#D99B26',      // 榮耀暖金
+                            goldLight: '#F3C669', // 淺金點綴
+                            slate: '#F8FAFC',     // 潔淨背景白
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 輔助樣式（僅用於編輯框提示與捲動顯示動畫） -->
+    <style>
+        /* 即時編輯模式下的高亮提示 */
+        body.edit-mode-active [data-editable="true"] {
+            outline: 2px dashed #D99B26;
+            outline-offset: 4px;
+            border-radius: 6px;
+            background-color: rgba(217, 155, 38, 0.06);
+            cursor: text;
+            transition: all 0.2s ease;
+        }
+        body.edit-mode-active [data-editable="true"]:hover,
+        body.edit-mode-active [data-editable="true"]:focus {
+            outline: 2px solid #D99B26;
+            background-color: rgba(217, 155, 38, 0.14);
+        }
+
+        /* 捲動進場動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-ntsh-slate text-slate-800 font-sans antialiased selection:bg-ntsh-gold selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 頂部導覽列 (玻璃擬態 RWD) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- 品牌標誌 / 學號姓名 -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-ntsh-navy text-ntsh-gold flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="block text-base md:text-lg font-bold text-ntsh-navy tracking-tight" data-editable="true">楊仁傑 · 311023</span>
+                        <span class="block text-xs text-slate-500 font-medium" data-editable="true">國立南投高級中學 電子商務科</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽連結 -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ntsh-navy hover:bg-slate-100 transition-colors">關於我</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ntsh-navy hover:bg-slate-100 transition-colors">專業技能</a>
+                    <a href="#portfolio" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ntsh-navy hover:bg-slate-100 transition-colors">學習歷程與作品</a>
+                    <a href="#achievements" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ntsh-navy hover:bg-slate-100 transition-colors">證照與競賽</a>
+                    <a href="#contact" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-ntsh-navy text-white hover:bg-ntsh-blue shadow-sm transition-all">聯絡方式</a>
+                </nav>
+
+                <!-- 手機版漢堡選單按鈕 -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-3 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">關於我 About</a>
+            <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">專業技能 Skills</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">學習歷程與作品 Portfolio</a>
+            <a href="#achievements" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">證照與競賽 Achievements</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-ntsh-navy bg-amber-50">聯絡方式 Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== 主視覺區塊 (Hero Section) ==================== -->
+    <section id="hero" class="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-gradient-to-br from-ntsh-navy via-ntsh-blue to-slate-900 text-white overflow-hidden">
+        <!-- 背景幾何裝飾光暈 -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-ntsh-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- 左側個人宣言與簡介 -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-ntsh-goldLight text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-ntsh-gold animate-pulse"></span>
+                        <span data-editable="true">NTSH 國立南投高級中學 · 電子商務科 311023</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        <span class="block text-white" data-editable="true">你好，我是楊仁傑</span>
+                        <span class="block mt-2 bg-gradient-to-r from-ntsh-goldLight to-amber-300 bg-clip-text text-transparent" data-editable="true">結合數位行銷與商管思維的探索者</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-editable="true">
+                        歡迎來到我的個人學習歷程網站。在高中三年的電子商務專業訓練中，我致力於將商業企劃、網頁前端設計與數據分析融入專題實作，打造兼具美感與商業價值的數位作品。
+                    </p>
+
+                    <!-- 行動呼籲按鈕群 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#portfolio" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-ntsh-gold hover:bg-amber-500 text-ntsh-navy font-bold text-base shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center space-x-2">
+                            <span>瀏覽學習歷程作品</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-base transition-all flex items-center justify-center space-x-2">
+                            <span>認識更多關於我</span>
+                        </a>
+                    </div>
+
+                    <!-- 核心數據亮點 -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ntsh-goldLight" data-editable="true">10+</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1" data-editable="true">專業證照檢定</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ntsh-goldLight" data-editable="true">6 件</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1" data-editable="true">核心專題與作品</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ntsh-goldLight" data-editable="true">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1" data-editable="true">團隊協作熱忱</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側個人形象卡片 -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-ntsh-gold to-sky-400 opacity-30 blur-lg"></div>
+                        <div class="relative bg-slate-800/90 border border-white/15 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
+                            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-700 mb-5 relative">
+                                <img src="https://placehold.co/600x450/1E3A5F/F3C669?text=NTSH+311023+%E6%A5%8A%E4%BB%81%E5%82%91" 
+                                     onerror="this.src='https://placehold.co/600x450/0F2537/FFFFFF?text=Student+Portfolio'"
+                                     alt="個人形象照" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-ntsh-navy/85 backdrop-blur-sm text-xs font-semibold text-ntsh-goldLight border border-white/10">
+                                    #電子商務 #數位行銷 #網頁設計
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white" data-editable="true">楊仁傑 (Jen-Chieh Yang)</h3>
+                                    <p class="text-sm text-slate-300" data-editable="true">國立南投高中 · 電子商務科</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-ntsh-gold/20 text-ntsh-goldLight flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 關於我 (About Section) ==================== -->
+    <section id="about" class="py-20 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-sm font-bold tracking-wider uppercase text-ntsh-gold">ABOUT ME</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ntsh-navy mt-2">關於我與學習初衷</h2>
+                <div class="w-16 h-1 bg-ntsh-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                <!-- 左側自傳與學習歷程故事 -->
+                <div class="lg:col-span-7 bg-ntsh-slate rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div class="inline-flex items-center space-x-2 text-ntsh-blue font-bold text-lg">
+                            <i class="fa-solid fa-user-tie text-ntsh-gold"></i>
+                            <span data-editable="true">務實致用，在商業與科技交匯處成長</span>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-base" data-editable="true">
+                            就讀於國立南投高級中學電子商務科期間，我不僅系統性地學習了經濟學、會計學與商業概論等商管基礎，更深入接觸了電子商務實務、網頁設計、數位行銷企劃及多媒體影音製作。
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-base" data-editable="true">
+                            在專題製作課程中，我習慣從觀察在地產業與消費者痛點出發，透過團隊腦力激盪提出創新商業模式，並實際動手架設品牌官網與規劃社群行銷活動。這段歷程培養了我「發現問題、數據佐證、快速執行」的解決問題能力。
+                        </p>
+                    </div>
+
+                    <!-- 個人基本資料標籤網格 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-200">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 text-ntsh-blue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">就讀學校科別</span>
+                                <span class="text-sm font-semibold text-slate-800" data-editable="true">國立南投高中 電子商務科</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">學號 / 班級座號</span>
+                                <span class="text-sm font-semibold text-slate-800" data-editable="true">311023</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">未來升學志向</span>
+                                <span class="text-sm font-semibold text-slate-800" data-editable="true">資訊管理 / 企業管理 / 數位行銷系</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">個人特質</span>
+                                <span class="text-sm font-semibold text-slate-800" data-editable="true">細心負責、樂於溝通、邏輯清晰</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側三年學習里程碑時間軸 -->
+                <div class="lg:col-span-5 bg-ntsh-navy text-white rounded-3xl p-6 sm:p-10 shadow-lg flex flex-col justify-between">
+                    <h3 class="text-xl font-bold text-ntsh-goldLight flex items-center space-x-2 mb-6">
+                        <i class="fa-solid fa-timeline"></i>
+                        <span>高中三年學習成長軌跡</span>
+                    </h3>
+
+                    <div class="space-y-6 relative before:absolute before:inset-y-0 before:left-3.5 before:w-0.5 before:bg-white/20">
+                        <!-- 高一 -->
+                        <div class="relative pl-10">
+                            <div class="absolute left-1.5 top-1.5 w-4 h-4 rounded-full bg-ntsh-gold ring-4 ring-ntsh-navy"></div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-ntsh-goldLight" data-editable="true">高一 · 奠定商管與資訊基礎</span>
+                            <h4 class="text-base font-bold mt-1" data-editable="true">取得電腦軟體應用與會計基礎檢定</h4>
+                            <p class="text-sm text-slate-300 mt-1" data-editable="true">熟悉文書處理、試算表數據分析，並擔任班級幹部培養責任感。</p>
+                        </div>
+
+                        <!-- 高二 -->
+                        <div class="relative pl-10">
+                            <div class="absolute left-1.5 top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-ntsh-navy"></div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-300" data-editable="true">高二 · 深化電商實務與網頁設計</span>
+                            <h4 class="text-base font-bold mt-1" data-editable="true">學習 HTML/CSS 網站架設與視覺設計</h4>
+                            <p class="text-sm text-slate-300 mt-1" data-editable="true">參與校內外商業簡報與小論文競賽，將課堂理論轉化為企劃文案。</p>
+                        </div>
+
+                        <!-- 高三 -->
+                        <div class="relative pl-10">
+                            <div class="absolute left-1.5 top-1.5 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-ntsh-navy"></div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300" data-editable="true">高三 · 專題統整與升學衝刺</span>
+                            <h4 class="text-base font-bold mt-1" data-editable="true">完成電子商務專題製作與學習歷程統整</h4>
+                            <p class="text-sm text-slate-300 mt-1" data-editable="true">整合三年成果，建置個人數位作品集網站，朝理想科技大學邁進。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 專業技能 (Skills Section) ==================== -->
+    <section id="skills" class="py-20 md:py-24 bg-ntsh-slate border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-sm font-bold tracking-wider uppercase text-ntsh-gold">CORE COMPETENCIES</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ntsh-navy mt-2">專業技能與核心能力</h2>
+                <p class="text-slate-600 mt-3 text-base" data-editable="true">結合商業管理知識與數位工具應用，具備跨領域專案執行力</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 reveal">
+                <!-- 技能卡片 1：電子商務與行銷 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-ntsh-navy mb-2" data-editable="true">電子商務與數位行銷</h3>
+                    <p class="text-sm text-slate-500 mb-6" data-editable="true">具備市場調查、STP 分析、社群經營與電商平台營運規劃能力。</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span data-editable="true">商業企劃與簡報提案</span>
+                                <span class="text-ntsh-blue">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-ntsh-gold rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span data-editable="true">社群行銷與文案撰寫</span>
+                                <span class="text-ntsh-blue">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-ntsh-gold rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技能卡片 2：網頁與資訊技術 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-ntsh-blue flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-ntsh-navy mb-2" data-editable="true">網頁設計與資訊應用</h3>
+                    <p class="text-sm text-slate-500 mb-6" data-editable="true">能獨立設計響應式網頁介面，並熟練運用辦公室自動化軟體。</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span data-editable="true">HTML5 / CSS3 / RWD 網頁</span>
+                                <span class="text-ntsh-blue">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-ntsh-blue rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span data-editable="true">Word / Excel 數據處理</span>
+                                <span class="text-ntsh-blue">95%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-ntsh-blue rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技能卡片 3：多媒體與視覺設計 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-ntsh-navy mb-2" data-editable="true">多媒體設計與視覺傳達</h3>
+                    <p class="text-sm text-slate-500 mb-6" data-editable="true">擅長品牌視覺識別、商品攝影修圖、海報排版與短影音剪輯。</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span data-editable="true">Canva / Illustrator 平面設計</span>
+                                <span class="text-ntsh-blue">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-600 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span data-editable="true">商業攝影與影音剪輯</span>
+                                <span class="text-ntsh-blue">82%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-600 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 學習歷程與作品集 (Portfolio Section) ==================== -->
+    <section id="portfolio" class="py-20 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                <span class="text-sm font-bold tracking-wider uppercase text-ntsh-gold">LEARNING PORTFOLIO</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ntsh-navy mt-2">學習歷程與精選作品集</h2>
+                <p class="text-slate-600 mt-3 text-base" data-editable="true">點擊下方分類標籤篩選作品，或點擊卡片檢視完整學習心得與成果細節</p>
+            </div>
+
+            <!-- 作品分類篩選器 -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal" id="portfolio-filters">
+                <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-ntsh-navy text-white shadow-sm transition-all">
+                    全部作品
+                </button>
+                <button type="button" data-filter="project" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                    專題製作
+                </button>
+                <button type="button" data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                    網頁設計
+                </button>
+                <button type="button" data-filter="marketing" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                    行銷企劃
+                </button>
+                <button type="button" data-filter="activity" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                    多元表現與競賽
+                </button>
+            </div>
+
+            <!-- 作品網格 (RWD 1欄 -> 2欄 -> 3欄) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolio-grid">
+                
+                <!-- 作品 1 -->
+                <article class="portfolio-item group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="project">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/0F2537/F3C669?text=%E5%9C%A8%E5%9C%B0%E8%BE%B2%E7%89%B9%E9%9B%BB%E5%95%86%E5%B0%88%E9%A1%8C" 
+                             onerror="this.src='https://placehold.co/600x400/0F2537/FFFFFF?text=Project+1'"
+                             alt="南投在地農特產數位轉型專題" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-ntsh-navy/90 text-ntsh-goldLight text-xs font-bold">專題製作</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1" data-editable="true">高三上學期 · 專題實作課程</div>
+                            <h3 class="text-lg font-bold text-ntsh-navy group-hover:text-ntsh-blue transition-colors" data-editable="true">南投茶香數位化：在地農特產電商推廣專題</h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3" data-editable="true">針對南投在地茶農設計品牌視覺包裝與一頁式銷售網頁，結合社群短影音導流，協助傳統產業拓展年輕客群。</p>
+                        </div>
+                        <button type="button" onclick="openModal('modal-1')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ntsh-navy text-ntsh-navy hover:text-white font-semibold text-sm border border-slate-200 transition-colors flex items-center justify-center space-x-2">
+                            <span>檢視學習歷程詳情</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 作品 2 -->
+                <article class="portfolio-item group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="web">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/1E3A5F/FFFFFF?text=RWD+%E5%93%81%E7%89%8C%E5%BD%A2%E8%B1%A1%E7%B6%B2%E7%AB%99" 
+                             onerror="this.src='https://placehold.co/600x400/1E3A5F/FFFFFF?text=Web+Design'"
+                             alt="RWD 響應式品牌購物網站設計" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-sky-700/90 text-white text-xs font-bold">網頁設計</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1" data-editable="true">高二下學期 · 網頁設計實務</div>
+                            <h3 class="text-lg font-bold text-ntsh-navy group-hover:text-ntsh-blue transition-colors" data-editable="true">RWD 響應式咖啡品牌形象網站設計</h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3" data-editable="true">運用 HTML5、CSS3 與 Flexbox/Grid 排版技術，打造支援手機、平板與桌機瀏覽的咖啡品牌官網與商品展示頁。</p>
+                        </div>
+                        <button type="button" onclick="openModal('modal-2')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ntsh-navy text-ntsh-navy hover:text-white font-semibold text-sm border border-slate-200 transition-colors flex items-center justify-center space-x-2">
+                            <span>檢視學習歷程詳情</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 作品 3 -->
+                <article class="portfolio-item group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="marketing">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/D99B26/0F2537?text=%E6%95%B8%E4%BD%8D%E8%A1%8C%E9%8A%B7%E4%BC%81%E5%8A%83%E6%9B%B8" 
+                             onerror="this.src='https://placehold.co/600x400/D99B26/FFFFFF?text=Marketing'"
+                             alt="校園文創商品社群行銷企劃案" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-amber-600/95 text-white text-xs font-bold">行銷企劃</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1" data-editable="true">高二上學期 · 行銷管理實務</div>
+                            <h3 class="text-lg font-bold text-ntsh-navy group-hover:text-ntsh-blue transition-colors" data-editable="true">校園紀念文創商品社群行銷企劃案</h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3" data-editable="true">透過問卷調查分析學生消費偏好，擬定 4P 行銷策略與 Instagram 貼文排程，成功提升活動觸及率與預購量。</p>
+                        </div>
+                        <button type="button" onclick="openModal('modal-3')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ntsh-navy text-ntsh-navy hover:text-white font-semibold text-sm border border-slate-200 transition-colors flex items-center justify-center space-x-2">
+                            <span>檢視學習歷程詳情</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 作品 4 -->
+                <article class="portfolio-item group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="activity">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/065F46/FFFFFF?text=%E5%85%A8%E5%9C%8B%E5%B0%8F%E8%AB%96%E6%96%87%E7%AB%B6%E8%B3%BD" 
+                             onerror="this.src='https://placehold.co/600x400/065F46/FFFFFF?text=Competition'"
+                             alt="全國高級中等學校小論文寫作比賽" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-emerald-700/90 text-white text-xs font-bold">多元表現與競賽</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1" data-editable="true">高二 · 商業與管理類小論文</div>
+                            <h3 class="text-lg font-bold text-ntsh-navy group-hover:text-ntsh-blue transition-colors" data-editable="true">無現金支付對高中生消費行為之影響研究</h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3" data-editable="true">探討行動支付普及化下的青少年理財習慣，蒐集超過 200 份有效樣本進行交叉分析，榮獲小論文競賽佳作。</p>
+                        </div>
+                        <button type="button" onclick="openModal('modal-4')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ntsh-navy text-ntsh-navy hover:text-white font-semibold text-sm border border-slate-200 transition-colors flex items-center justify-center space-x-2">
+                            <span>檢視學習歷程詳情</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 作品 5 -->
+                <article class="portfolio-item group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="web">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/334155/F3C669?text=Google+Sites+%E6%95%B8%E4%BD%8D%E6%AA%94%E6%A1%88" 
+                             onerror="this.src='https://placehold.co/600x400/334155/FFFFFF?text=Digital+Portfolio'"
+                             alt="個人學習歷程數位檔案網站建置" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-sky-700/90 text-white text-xs font-bold">網頁設計</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1" data-editable="true">高三 · 數位檔案整合</div>
+                            <h3 class="text-lg font-bold text-ntsh-navy group-hover:text-ntsh-blue transition-colors" data-editable="true">個人學習歷程雲端作品集系統架構</h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3" data-editable="true">系統化整理高中三年課程學習成果、證照影本與活動反思，建立清晰的資訊架構與直覺瀏覽動線。</p>
+                        </div>
+                        <button type="button" onclick="openModal('modal-5')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ntsh-navy text-ntsh-navy hover:text-white font-semibold text-sm border border-slate-200 transition-colors flex items-center justify-center space-x-2">
+                            <span>檢視學習歷程詳情</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 作品 6 -->
+                <article class="portfolio-item group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="activity">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/7C2D12/FFFFFF?text=%E7%8F%AD%E7%B4%9A%E5%B9%B9%E9%83%A8%E8%88%87%E5%BF%97%E5%B7%A5%E6%9C%8D%E5%8B%99" 
+                             onerror="this.src='https://placehold.co/600x400/7C2D12/FFFFFF?text=Leadership'"
+                             alt="幹部領導與社區志工服務紀錄" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-emerald-700/90 text-white text-xs font-bold">多元表現與競賽</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1" data-editable="true">高一至高三 · 服務學習與幹部經歷</div>
+                            <h3 class="text-lg font-bold text-ntsh-navy group-hover:text-ntsh-blue transition-colors" data-editable="true">班級幹部組織協調與資訊志工服務</h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3" data-editable="true">擔任班級幹部協助推動班務與校慶活動籌備，並參與社區數位關懷服務，協助長輩學習智慧型手機應用。</p>
+                        </div>
+                        <button type="button" onclick="openModal('modal-6')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ntsh-navy text-ntsh-navy hover:text-white font-semibold text-sm border border-slate-200 transition-colors flex items-center justify-center space-x-2">
+                            <span>檢視學習歷程詳情</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 證照與競賽榮譽 (Achievements Section) ==================== -->
+    <section id="achievements" class="py-20 md:py-24 bg-ntsh-slate border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-sm font-bold tracking-wider uppercase text-ntsh-gold">CERTIFICATIONS & HONORS</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ntsh-navy mt-2">專業證照與競賽表現</h2>
+                <p class="text-slate-600 mt-3 text-base" data-editable="true">透過國家技術士檢定與專業能力認證，驗證商管與資訊實作實力</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <!-- 左欄：技術士與專業證照 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-ntsh-navy text-ntsh-gold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ntsh-navy">專業技術士與能力證照</h3>
+                    </div>
+
+                    <ul class="divide-y divide-slate-100">
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">電腦軟體應用 乙級技術士</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">勞動部勞動力發展署技能檢定中心</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" data-editable="true">乙級證照</span>
+                        </li>
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">網頁設計 丙級技術士</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">勞動部勞動力發展署技能檢定中心</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-blue-100 text-ntsh-blue text-xs font-bold shrink-0" data-editable="true">丙級證照</span>
+                        </li>
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">會計事務－人工記帳 丙級技術士</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">勞動部勞動力發展署技能檢定中心</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-blue-100 text-ntsh-blue text-xs font-bold shrink-0" data-editable="true">丙級證照</span>
+                        </li>
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">TQC+ 企業人才技能認證 (Office 專業級)</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">中華民國電腦技能基金會</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0" data-editable="true">專業認證</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 右欄：競賽獲獎與幹部榮譽 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-ntsh-gold text-ntsh-navy flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ntsh-navy">競賽獲獎與校內外表現</h3>
+                    </div>
+
+                    <ul class="divide-y divide-slate-100">
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">全國高級中等學校小論文寫作比賽</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">商業與管理類 · 團隊研究撰寫</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" data-editable="true">獲獎榮譽</span>
+                        </li>
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">校內商業簡報與專題製作競賽</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">國立南投高級中學 電子商務科</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" data-editable="true">優勝表現</span>
+                        </li>
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">英語與商管知識檢定測驗</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">培養商業英文閱讀與國際視野</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold shrink-0" data-editable="true">合格認證</span>
+                        </li>
+                        <li class="py-3.5 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-editable="true">班級幹部與社團活動服務證明</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-editable="true">熱心服務同學，協助活動規劃執行</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold shrink-0" data-editable="true">服務嘉獎</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 聯絡方式 (Contact Section) ==================== -->
+    <section id="contact" class="py-20 bg-ntsh-navy text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <span class="text-sm font-bold tracking-wider uppercase text-ntsh-goldLight">GET IN TOUCH</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" data-editable="true">感謝您的瀏覽與指導</h2>
+            <p class="text-slate-300 mt-4 max-w-2xl mx-auto text-base" data-editable="true">
+                如果您對我的專題作品、學習歷程有任何建議，或希望進一步交流，歡迎隨時透過以下方式與我聯繫！
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10 text-left">
+                <!-- 學校信箱 -->
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="w-10 h-10 rounded-xl bg-ntsh-gold/20 text-ntsh-goldLight flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="text-xs text-slate-300">學校電子信箱</div>
+                    <div class="text-sm sm:text-base font-bold text-white mt-1 break-all" data-editable="true">311023@ntsh.ntct.edu.tw</div>
+                </div>
+
+                <!-- 就讀學校 -->
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="w-10 h-10 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="text-xs text-slate-300">學校地點</div>
+                    <div class="text-sm sm:text-base font-bold text-white mt-1" data-editable="true">南投縣南投市建國路137號 (國立南投高中)</div>
+                </div>
+
+                <!-- 原始學習歷程連結 -->
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="text-xs text-slate-300">Google Sites 學習歷程網域</div>
+                    <div class="text-sm sm:text-base font-bold text-white mt-1 truncate" data-editable="true">sites.google.com/ntsh.ntct.edu.tw/311023</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 頁尾 (Footer) ==================== -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div data-editable="true">© 2026 楊仁傑 (311023) · 國立南投高級中學 電子商務科. All Rights Reserved.</div>
+            <div class="flex items-center space-x-4">
+                <a href="#hero" class="hover:text-white transition-colors">回到頂部</a>
+                <span>·</span>
+                <a href="#portfolio" class="hover:text-white transition-colors">學習歷程作品集</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 懸浮功能工具列 (即時編輯 & 一鍵匯出 HTML) ==================== -->
+    <div id="floating-toolbar" class="fixed bottom-5 right-5 z-50 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
+        <!-- 匯出網頁按鈕 -->
+        <button type="button" id="export-html-btn" onclick="exportCleanHTML()" class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-xl flex items-center space-x-2 transition-all">
+            <i class="fa-solid fa-download"></i>
+            <span>下載完整網頁 (.html)</span>
+        </button>
+
+        <!-- 切換編輯模式按鈕 -->
+        <button type="button" id="toggle-edit-btn" onclick="toggleEditMode()" class="px-4 py-3 rounded-2xl bg-ntsh-gold hover:bg-amber-400 text-ntsh-navy font-bold text-xs sm:text-sm shadow-xl flex items-center space-x-2 transition-all">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span id="edit-btn-text">開啟文字編輯模式</span>
+        </button>
+
+        <!-- 回到頂部按鈕 -->
+        <a href="#hero" aria-label="回到頂部" class="w-11 h-11 rounded-2xl bg-ntsh-navy/90 hover:bg-ntsh-navy text-white border border-white/20 shadow-xl flex items-center justify-center transition-all">
+            <i class="fa-solid fa-chevron-up"></i>
+        </a>
+    </div>
+
+    <!-- ==================== 自訂提示訊息框 (取代 alert) ==================== -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-ntsh-navy text-white px-5 py-3 rounded-2xl shadow-2xl border border-ntsh-gold/50 flex items-center space-x-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-info text-ntsh-goldLight"></i>
+            <span id="toast-message">提示訊息</span>
+        </div>
+    </div>
+
+    <!-- ==================== 作品詳細內容檢視 Modal ==================== -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+            <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+                <span id="modal-category" class="px-3 py-1 rounded-lg bg-ntsh-navy text-ntsh-goldLight text-xs font-bold">分類標籤</span>
+                <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <h3 id="modal-title" class="text-2xl font-extrabold text-ntsh-navy">作品標題</h3>
+                <div class="rounded-2xl overflow-hidden bg-slate-100 aspect-video">
+                    <img id="modal-img" src="" alt="作品預覽圖" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-4 text-slate-600 leading-relaxed">
+                    <div>
+                        <h4 class="text-sm font-bold text-ntsh-navy uppercase tracking-wider mb-1">📌 專案動機與目標</h4>
+                        <p id="modal-motivation" class="text-sm sm:text-base"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-ntsh-navy uppercase tracking-wider mb-1">🛠️ 執行方法與負責內容</h4>
+                        <p id="modal-execution" class="text-sm sm:text-base"></p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-4">
+                        <h4 class="text-sm font-bold text-amber-900 uppercase tracking-wider mb-1">💡 學習反思與收穫</h4>
+                        <p id="modal-reflection" class="text-sm text-amber-950"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 互動邏輯 ==================== -->
+    <script>
+        // 1. 作品詳細資料集 (供 Modal 動態載入)
+        const portfolioDetails = {
+            'modal-1': {
+                category: '專題製作 · 高三上學期',
+                title: '南投茶香數位化：在地農特產電商推廣專題',
+                img: 'https://placehold.co/800x450/0F2537/F3C669?text=%E5%9C%A8%E5%9C%B0%E8%BE%B2%E7%89%B9%E9%9B%BB%E5%95%86%E5%B0%88%E9%A1%8C%E6%88%90%E6%9E%9C',
+                motivation: '南投擁有優質的茶葉與農特產，但許多傳統茶農缺乏線上品牌形象與數位銷售管道。本專題希望運用電子商務所學，為在地茶葉設計符合年輕族群審美的品牌故事與一頁式導購網頁。',
+                execution: '我主要負責市場競品分析、品牌網站介面規劃以及產品文案撰寫。團隊實際走訪茶園進行商品攝影，並設計了禮盒包裝視覺與社群推廣貼文。',
+                reflection: '透過這次專題，我深刻體會到理論與實務的差距。在與業者訪談的過程中，學會了傾聽客戶真實需求，並將複雜的商業數據轉化為清楚易懂的提案簡報。'
+            },
+            'modal-2': {
+                category: '網頁設計 · 高二下學期',
+                title: 'RWD 響應式咖啡品牌形象網站設計',
+                img: 'https://placehold.co/800x450/1E3A5F/FFFFFF?text=RWD+%E5%93%81%E7%89%8C%E5%BD%A2%E8%B1%A1%E7%B6%B2%E7%AB%99',
+                motivation: '現代消費者高度依賴手機瀏覽網頁，因此「跨裝置自適應排版 (RWD)」成為電商網站的基本門檻。本作品旨在練習從零開始建構流暢的響應式商業網站。',
+                execution: '使用語意化 HTML5 標籤建立架構，搭配 CSS3 Flexbox 與 Grid 網格系統，設計出包含首頁輪播、產品菜單篩選與門市資訊的完整網站。',
+                reflection: '在調整手機版導覽列與圖片比例時遇到不少排版跑版問題，透過反覆測試不同螢幕解析度，讓我對前端切版與使用者體驗 (UI/UX) 有了更紮實的掌握。'
+            },
+            'modal-3': {
+                category: '行銷企劃 · 高二上學期',
+                title: '校園紀念文創商品社群行銷企劃案',
+                img: 'https://placehold.co/800x450/D99B26/0F2537?text=%E6%95%B8%E4%BD%8D%E8%A1%8C%E9%8A%B7%E4%BC%81%E5%8A%83%E6%9B%B8',
+                motivation: '結合校慶活動，針對全校師生設計具南投高中特色的文創周邊（如帆布袋、紀念徽章），並規劃一套低成本、高互動的社群預購行銷方案。',
+                execution: '設計線上需求調查表單收集款式偏好，運用 STP 市場區隔定位目標客群，並製作 Instagram 限時動態倒數與抽獎活動視覺圖。',
+                reflection: '學會了如何用數據說話！透過前期問卷調查降低庫存風險，並發現結合「限時限量」與「同儕分享」的貼文互動率遠高於單純的商品介紹。'
+            },
+            'modal-4': {
+                category: '多元表現與競賽 · 全國小論文',
+                title: '無現金支付對高中生消費行為之影響研究',
+                img: 'https://placehold.co/800x450/065F46/FFFFFF?text=%E5%85%A8%E5%9C%8B%E5%B0%8F%E8%AB%96%E6%96%87%E7%AB%B6%E8%B3%BD',
+                motivation: '隨著行動支付與電子票證在校園周邊普及，觀察到同學們的消費習慣逐漸改變，因此想探討無現金支付是否會提升衝動性消費的頻率。',
+                execution: '閱讀相關財經文獻建立研究架構，發放並回收超過 200 份高中生問卷，利用 Excel 樞紐分析表進行統計檢定與圖表繪製，撰寫完整小論文。',
+                reflection: '這是第一次進行嚴謹的學術資料彙整與引註格式編排，培養了我客觀分析問題、不盲從直覺的邏輯思考能力。'
+            },
+            'modal-5': {
+                category: '網頁設計 · 高三學習歷程',
+                title: '個人學習歷程雲端作品集系統架構',
+                img: 'https://placehold.co/800x450/334155/F3C669?text=Google+Sites+%E6%95%B8%E4%BD%8D%E6%AA%94%E6%A1%88',
+                motivation: '為了讓大學端教授與師長能快速了解我在高中三年的學習軌跡，我將散落各處的作業、證照與競賽紀錄進行系統化分類與數位化呈現。',
+                execution: '規劃「關於我、專業技能、課程成果、多元表現、證照榮譽」五大主軸，統一視覺色系與排版規範，確保閱讀動線清晰。',
+                reflection: '整理學習歷程的過程就像是為自己的高中三年做一次總體檢，不僅看見自己的成長，也更明確未來在資訊與商管領域的發展方向。'
+            },
+            'modal-6': {
+                category: '多元表現與競賽 · 幹部與志工',
+                title: '班級幹部組織協調與資訊志工服務',
+                img: 'https://placehold.co/800x450/7C2D12/FFFFFF?text=%E7%8F%AD%E7%B4%9A%E5%B9%B9%E9%83%A8%E8%88%87%E5%BF%97%E5%B7%A5%E6%9C%8D%E5%8B%99',
+                motivation: '除了課業與專業技能外，我也希望透過擔任班級幹部與參與志工服務，培養團隊溝通協調與回饋社會的能力。',
+                execution: '擔任幹部期間協助導師傳達班務、統整全班活動資料；假日參與社區數位服務，一對一教導長輩使用手機查詢醫療與交通資訊。',
+                reflection: '在教導長輩使用手機的過程中，我學會了用更有耐心、更生活化的語言解釋科技名詞，這份同理心對未來從事電子商務與客戶服務非常有幫助。'
+            }
+        };
+
+        // 2. 手機版漢堡選單控制
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. 作品集分類篩選器
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 更新按鈕樣式
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-ntsh-navy', 'text-white', 'font-bold', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+                btn.classList.add('bg-ntsh-navy', 'text-white', 'font-bold', 'shadow-sm');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 4. 作品詳細檢視 Modal 控制
+        const modal = document.getElementById('portfolio-modal');
+
+        function openModal(modalId) {
+            const data = portfolioDetails[modalId];
+            if (!data) return;
+
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-motivation').textContent = data.motivation;
+            document.getElementById('modal-execution').textContent = data.execution;
+            document.getElementById('modal-reflection').textContent = data.reflection;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 5. 自訂 Toast 提示訊息
+        let toastTimeout;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toastBox.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('hidden');
+            }, 3500);
+        }
+
+        // 6. 即時文字編輯模式切換
+        let isEditMode = false;
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editableElements = document.querySelectorAll('[data-editable="true"]');
+            const btnText = document.getElementById('edit-btn-text');
+
+            if (isEditMode) {
+                document.body.classList.add('edit-mode-active');
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+                btnText.textContent = '完成編輯 (編輯中)';
+                showToast('已開啟即時編輯模式！直接點擊網頁上的文字即可修改內容。');
+            } else {
+                document.body.classList.remove('edit-mode-active');
+                editableElements.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                });
+                btnText.textContent = '開啟文字編輯模式';
+                showToast('已儲存畫面修改！可點擊綠色按鈕下載完整網頁檔。');
+            }
+        }
+
+        // 7. 一鍵匯出並下載完整單一 HTML 檔案
+        function exportCleanHTML() {
+            try {
+                // 先暫時關閉編輯狀態以確保匯出乾淨的程式碼
+                const wasEditing = isEditMode;
+                if (wasEditing) toggleEditMode();
+
+                // 複製整個文件節點
+                const docClone = document.documentElement.cloneNode(true);
+                
+                // 移除匯出檔案中不需要的編輯提示框與懸浮編輯按鈕
+                const toolbar = docClone.querySelector('#floating-toolbar');
+                if (toolbar) {
+                    // 保留回到頂部按鈕，移除編輯與匯出按鈕
+                    const editBtn = toolbar.querySelector('#toggle-edit-btn');
+                    const exportBtn = toolbar.querySelector('#export-html-btn');
+                    if (editBtn) editBtn.remove();
+                    if (exportBtn) exportBtn.remove();
+                }
+
+                const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'ntsh-311023-portfolio.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast('已成功匯出您的專屬 RWD 網站 (ntsh-311023-portfolio.html)！');
+            } catch (err) {
+                showToast('匯出過程發生錯誤，請稍後再試。');
+            }
+        }
+
+        // 8. 捲動進場動畫偵測 (Intersection Observer)
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
